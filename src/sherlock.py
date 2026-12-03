@@ -43,6 +43,11 @@ def check_site(site: Dict[str, Any], username: str, ssl: bool) -> Dict[str, Any]
                     response = requests.post(url, verify=ssl, timeout=5)
                 else:
                     response = requests.get(url, verify=ssl, timeout=5)
+        else:
+            if method == "POST":
+                response = requests.post(url, verify=ssl, timeout=5)
+            else:
+                response = requests.get(url, verify=ssl, timeout=5)
         if response.status_code == 200:
             # simplistic detection: assume found if status 200
             found = True
