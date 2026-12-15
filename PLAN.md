@@ -10,10 +10,14 @@ continue-implementation
 
 ### continue-implementation — Continue implementation and resolve known failures
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
+
+Implementation: `src/sherlock.py: check_site, check_sites_concurrent, CLI, FastAPI - proxy support`, `PLAN.md - proxy implementation tracked`, `STATUS.md - changes documented`
+
+Tests: `tests/test_sherlock.py - all 5 tests pass`
 
 ---
 

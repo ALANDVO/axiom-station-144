@@ -5,12 +5,18 @@
     {
       "id": "continue-implementation",
       "title": "Continue implementation and resolve known failures",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Run checks, fix failures, and implement the next planned feature"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "src/sherlock.py: check_site, check_sites_concurrent, CLI, FastAPI - proxy support",
+        "PLAN.md - proxy implementation tracked",
+        "STATUS.md - changes documented"
+      ],
+      "tests": [
+        "tests/test_sherlock.py - all 5 tests pass"
+      ]
     }
   ]
 }
