@@ -65,3 +65,21 @@ def test_check_site_suppresses_insecure_request_warning_when_ssl_false():
         # Verify no InsecureRequestWarning was emitted
         insecure_warnings = [x for x in w if issubclass(x.category, requests.packages.urllib3.exceptions.InsecureRequestWarning)]
         assert len(insecure_warnings) == 0, f"Expected no InsecureRequestWarning, got {len(insecure_warnings)}"
+
+
+def test_check_site_suppresses_insecure_request_warning_when_ssl_false_and_proxy():
+    """
+    Test that InsecureRequestWarning is suppressed when ssl=False AND proxy is provided.
+    This extends the existing SSL warning suppression test to cover the proxy scenario.
+    """
+    import requests
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always")
+        site = {"name": "Test", "url": "https://example.com/{}"}
+        result = check_site(site, "testuser", ssl=False, proxy="http://proxy.example.com:8080")
+        # Verify result is correct
+        assert result["site"] == "Test"
+        assert result["url"] == "https://example.com/testuser"
+        # Verify no InsecureRequestWarning was emitted
+        insecure_warnings = [x for x in w if issubclass(x.category, requests.packages.urllib3.exceptions.InsecureRequestWarning)]
+        assert len(insecure_warnings) == 0, f"Expected no InsecureRequestWarning, got {len(insecure_warnings)}"
