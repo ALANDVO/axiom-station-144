@@ -23,6 +23,7 @@ SITES = [
     {"name": "Twitter", "url": "https://twitter.com/{}", "method": "GET"},
     {"name": "Instagram", "url": "https://www.instagram.com/{}", "method": "GET"},
     {"name": "Reddit", "url": "https://www.reddit.com/user/{}", "method": "GET"},
+    {"name": "GitHub", "url": "https://github.com/{}", "method": "GET"},
 ]
 
 

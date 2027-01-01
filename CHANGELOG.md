@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.6.1 — incremental checkpoint
+
+- Added GitHub site support to SITES list in `src/sherlock.py`
+- Added `test_check_site_github` test in `tests/test_sherlock.py`
+- Updated `test_check_sites_concurrent` to expect 4 sites instead of 3
+- All 7 tests pass
+
 ## 1.6.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

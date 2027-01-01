@@ -18,7 +18,7 @@ def test_check_site_structure():
 async def test_check_sites_concurrent():
     results = await check_sites_concurrent("pytestuser", ssl=False)
     assert isinstance(results, list)
-    assert len(results) == 3
+    assert len(results) == 4
     for r in results:
         assert "site" in r
         assert "found" in r
@@ -83,3 +83,12 @@ def test_check_site_suppresses_insecure_request_warning_when_ssl_false_and_proxy
         # Verify no InsecureRequestWarning was emitted
         insecure_warnings = [x for x in w if issubclass(x.category, requests.packages.urllib3.exceptions.InsecureRequestWarning)]
         assert len(insecure_warnings) == 0, f"Expected no InsecureRequestWarning, got {len(insecure_warnings)}"
+
+
+def test_check_site_github():
+    """Test checking GitHub for username presence."""
+    site = {"name": "GitHub", "url": "https://github.com/{}", "method": "GET"}
+    result = check_site(site, "testuser", ssl=False)
+    assert result["site"] == "GitHub"
+    assert result["url"] == "https://github.com/testuser"
+    assert isinstance(result["found"], bool)
